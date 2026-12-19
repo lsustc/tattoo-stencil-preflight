@@ -126,6 +126,8 @@ html, body {
 .btn-primary:hover { background: #44403c; }
 
 .dropzone {
+  display: block;
+  width: 100%;
   border: 1.5px dashed #a8a29e;
   border-radius: 8px;
   padding: 12px;
