@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tattoo-stencil-preflight — Read-Only 203/300 DPI Ink &amp; Tiling Diagnostics</title>
+  <meta name="description" content="Zero-upload, read-only browser preflight for 203/300 DPI thermal tattoo stencil ink coverage, effective DPI, alpha transparency, and US Letter / Legal / A4 multi-page tile grids.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f4ef' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>tattoo-stencil-preflight</h1>
+      <p>Read-only 203 / 300 DPI thermal stencil preflight for dark ink smudge risk, effective resolution, alpha background checks, and multi-page sheet tiling.</p>
+      <div class="badges">
+        <span class="badge">MIT Open Source</span>
+        <span class="badge">100% Local Canvas · Zero Uploads</span>
+        <span class="badge">0 Cookies · 0 Trackers</span>
+        <span class="badge">Strictly Read-Only</span>
+      </div>
+    </header>
+
+    <section class="grid-2">
+      <div class="card" aria-labelledby="ink-heading">
+        <h2 id="ink-heading">1. Local PNG / JPEG Ink Coverage &amp; Alpha Check</h2>
+        <p class="sub">Inspects pixels strictly read-only in your browser. Never extracts linework or exports files.</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-demo-heavy">Load Heavy Dark Sample (~45%)</button>
+          <button type="button" class="btn" id="btn-demo-clean">Load Clean Linework (~14%)</button>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input type="file" id="file-input" accept="image/png,image/jpeg">
+          <strong>Drop a local PNG or JPEG here</strong>, or click to pick a file (never leaves your device)
+        </label>
+
+        <div id="status-banner" class="status-banner status-fail" role="status">Running sample diagnostics…</div>
+
+        <div class="preview-row">
+          <div class="thumb-box">
+            <img id="thumb-img" alt="Read-only input reference thumbnail">
+            <div class="thumb-cap">Input preview (read-only)</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-k">Dark Ink Coverage</div><div class="metric-v" id="m-ink">—</div></div>
+            <div class="metric"><div class="metric-k">Effective DPI</div><div class="metric-v" id="m-edpi">—</div></div>
+            <div class="metric"><div class="metric-k">Pixel Size</div><div class="metric-v" id="m-px">—</div></div>
+            <div class="metric"><div class="metric-k">Background Alpha</div><div class="metric-v" id="m-alpha">—</div></div>
+          </div>
+        </div>
+
+        <div class="gauge-wrap" aria-label="Ink coverage risk gauge">
+          <div class="gauge-bar"><div class="gauge-pin" id="gauge-pin" style="left: 0%;"></div></div>
+          <div class="gauge-labels">
+            <span>0% Faint</span>
+            <span>5–25% Healthy</span>
+            <span>30% Smudge Limit</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <ul class="findings" id="findings-list"></ul>
+      </div>
+
+      <div class="card" aria-labelledby="tile-heading">
+        <h2 id="tile-heading">2. 203 / 300 DPI Physical Size &amp; Multi-Page Tiling</h2>
+        <p class="sub">Calculate exact printable sheets across US Letter, US Legal, and ISO A4 with overlap seams.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="in-width">Target Width</label>
+            <input type="number" id="in-width" value="26" min="1" max="200" step="0.5">
+          </div>
+          <div class="field">
+            <label for="in-height">Target Height</label>
+            <input type="number" id="in-height" value="32.5" min="1" max="200" step="0.5">
+          </div>
+          <div class="field">
+            <label for="in-unit">Unit</label>
+            <select id="in-unit">
+              <option value="cm" selected>Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-dpi">Thermal Head DPI</label>
+            <select id="in-dpi">
+              <option value="203" selected>203 DPI (0.125 mm/dot)</option>
+              <option value="300">300 DPI (0.085 mm/dot)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-paper">Sheet Format</label>
+            <select id="in-paper">
+              <option value="a4" selected>ISO A4 (210 × 297 mm)</option>
+              <option value="letter">US Letter (8.5 × 11 in)</option>
+              <option value="legal">US Legal (8.5 × 14 in)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-orient">Orientation</label>
+            <select id="in-orient">
+              <option value="auto" selected>Auto (fewest sheets)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-margin">Safe Margin (mm)</label>
+            <input type="number" id="in-margin" value="8" min="0" max="25" step="1">
+          </div>
+          <div class="field">
+            <label for="in-overlap">Seam Overlap (mm)</label>
+            <input type="number" id="in-overlap" value="10" min="0" max="25" step="1">
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="metric-k">Tile Grid</div><div class="metric-v" id="t-grid">—</div></div>
+          <div class="metric"><div class="metric-k">Target Raster</div><div class="metric-v" id="t-px">—</div></div>
+          <div class="metric"><div class="metric-k">Printable Area / Sheet</div><div class="metric-v" id="t-usable">—</div></div>
+          <div class="metric"><div class="metric-k">Chosen Orientation</div><div class="metric-v" id="t-orient">—</div></div>
+        </div>
+
+        <div class="tile-svg-wrap" id="tile-svg-wrap"></div>
+      </div>
+    </section>
+
+    <section class="handoff" id="handoff-box">
+      <h3 id="handoff-title">Need to hollow heavy solid shadows or export overlapping tiled PDFs?</h3>
+      <p id="handoff-desc"></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="handoff-link" href="https://carbon.deepfundai.com/realism-portrait-tattoo-stencil?utm_source=dir" target="_blank" rel="noopener">Open Carbon Studio Workbench</a>
+        <a class="btn" href="https://github.com/lsustc/tattoo-stencil-preflight" target="_blank" rel="noopener">Python CLI on GitHub (MIT)</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="chk-heading">
+      <h2 id="chk-heading">3. 100% Actual-Size Plain-Paper Test-Print Checklist</h2>
+      <p class="sub">Run these quick bench checks on plain paper before feeding thermal transfer sheets.</p>
+      <ul class="checklist" id="checklist-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="cli-heading">
+      <h2 id="cli-heading">4. Zero-Dependency Python CLI</h2>
+      <div class="cli-box">git clone https://github.com/lsustc/tattoo-stencil-preflight.git
+python stencil_preflight.py artwork.png --width 18 --paper letter --dpi 203
+python stencil_preflight.py sleeve.png --width 27 --height 32 --paper a4 --json</div>
+    </section>
+
+    <footer class="footer">
+      <strong>Scope &amp; Disclaimer:</strong> Digital pixel and geometry preflight only — no physical thermal printer or skin transfer test is performed. This tool is strictly read-only and never modifies artwork or generates stencils. Licensed under <a href="https://github.com/lsustc/tattoo-stencil-preflight/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.
+    </footer>
+  </main>
+
+  <script src="stencil-data.js"></script>
+  <script src="canvas-inspector.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

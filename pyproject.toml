@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tattoo-stencil-preflight"
+version = "0.1.0"
+description = "Zero-dependency read-only CLI preflight for 203/300 DPI thermal tattoo stencil ink coverage, effective DPI, and multi-page tiling."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["tattoo-stencil", "thermal-printer", "203-dpi", "preflight", "tiling", "png"]
+
+[project.scripts]
+tattoo-stencil-preflight = "stencil_preflight:main"
+
+[tool.setuptools]
+py-modules = ["stencil_preflight", "image_probe", "stencil_specs"]
