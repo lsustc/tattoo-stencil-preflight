@@ -1,6 +1,22 @@
 __pycache__/
 *.py[cod]
+.venv/
+node_modules/
 *.egg-info/
 dist/
 build/
+
+# Secrets & Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# OS & Worktrees
 .DS_Store
+Thumbs.db
+.worktrees/
+
