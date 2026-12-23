@@ -5,6 +5,7 @@ Zero-dependency Python 3.9+ CLI and local browser preflight tool for **203 DPI a
 Check dark ink coverage before feeding carbon transfer paper, verify effective DPI at your target print size in cm or inches, detect opaque backgrounds without an alpha channel, and calculate multi-page tile grids for **US Letter**, **US Legal**, and **ISO A4** sheets with seam overlap.
 
 - **Local Browser Diagnostics & Tiling Calculator (no login, zero uploads, zero cookies):** https://lsustc.github.io/tattoo-stencil-preflight/
+- **Field Guide (203 DPI thermal stencil pixel math & ink coverage):** https://gist.github.com/lsustc/87c9fef908e3dca237c08baddd262bd4
 - **License:** MIT
 
 ## Why this exists
