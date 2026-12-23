@@ -54,8 +54,8 @@
   ];
 
   const HANDOFF = {
-    portraitUrl: "https://carbon.deepfundai.com/realism-portrait-tattoo-stencil?utm_source=dir",
-    workbenchUrl: "https://carbon.deepfundai.com/?utm_source=dir",
+    portraitUrl: "https://carbon.deepfundai.com/realism-portrait-tattoo-stencil?utm_source=github",
+    workbenchUrl: "https://carbon.deepfundai.com/?utm_source=github",
     disclosure: "Free 720 px watermarked previews and 100 mm calibration PDFs need no account. Clean 4K transparent 1-bit PNG and multi-page tiled PDF exports are $9.90 once (20 exports) or $12/month."
   };
 

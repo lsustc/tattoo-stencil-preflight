@@ -137,7 +137,7 @@ class StencilPreflightTests(unittest.TestCase):
         self.assertIn("over_ink_smudge_risk", codes)
         self.assertIn("no_alpha_channel", codes)
         self.assertGreater(res["image"]["ink_coverage_pct"], 45.0)
-        self.assertIn("realism-portrait-tattoo-stencil?utm_source=dir", res["handoff"]["url"])
+        self.assertIn("realism-portrait-tattoo-stencil?utm_source=github", res["handoff"]["url"])
 
     def test_low_effective_dpi_fails(self) -> None:
         w, h = 400, 400

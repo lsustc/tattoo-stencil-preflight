@@ -26,8 +26,8 @@ from stencil_specs import (
     evaluate_ink_risk,
 )
 
-HANDOFF_PORTRAIT_URL = "https://carbon.deepfundai.com/realism-portrait-tattoo-stencil?utm_source=dir"
-HANDOFF_WORKBENCH_URL = "https://carbon.deepfundai.com/?utm_source=dir"
+HANDOFF_PORTRAIT_URL = "https://carbon.deepfundai.com/realism-portrait-tattoo-stencil?utm_source=github"
+HANDOFF_WORKBENCH_URL = "https://carbon.deepfundai.com/?utm_source=github"
 
 
 def _resolve_target_mm(
